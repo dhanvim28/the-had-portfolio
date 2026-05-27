@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The HAD — Team Portfolio | Swecha PS-1</title>
+  <meta name="description" content="Meet The HAD: Harshita, Ayushi & Dhanvi — a three-person team from BITS Pilani Hyderabad exploring AI, embedded systems, and EVs during the Swecha PS-1 internship." />
+  <meta property="og:title" content="The HAD — Team Portfolio" />
+  <meta property="og:description" content="Three engineers, one team. AI, EVs and embedded systems with a soundtrack of classical music." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="The HAD — Team Portfolio" />
+  <meta name="twitter:description" content="Three engineers, one team. AI, EVs and embedded systems with a soundtrack of classical music." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --background: #faf8f5;
+      --foreground: #1f1b16;
+      --card: #fff;
+      --card-foreground: #1f1b16;
+      --primary: #c4654a;
+      --primary-foreground: #ffffff;
+      --secondary: #f0ebe3;
+      --secondary-foreground: #1f1b16;
+      --muted: #f0ebe3;
+      --muted-foreground: #8b7355;
+      --accent: #87a878;
+      --accent-foreground: #ffffff;
+      --border: #e8e4dd;
+      --input: #e8e4dd;
+      --ring: #c4654a;
+      --sand: #f0ebe3;
+      --sage: #87a878;
+      --terracotta: #c4654a;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #1a1712;
+        --foreground: #faf8f5;
+        --card: #2a2620;
+        --card-foreground: #faf8f5;
+        --primary: #e8a87c;
+        --primary-foreground: #1a1712;
+        --secondary: #2a2620;
+        --secondary-foreground: #faf8f5;
+        --muted: #2a2620;
+        --muted-foreground: #c9b99a;
+        --accent: #a8c0a0;
+        --accent-foreground: #1a1712;
+        --border: #3a352c;
+        --input: #3a352c;
+        --ring: #e8a87c;
+        --sand: #2a2620;
+        --sage: #a8c0a0;
+        --terracotta: #e8a87c;
+      }
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      font-family:'Plus Jakarta Sans',sans-serif;
+      background: var(--background);
+      color: var(--foreground);
+      line-height:1.6;
+    }
+
+    .font-display { font-family:'Fraunces',serif; }
+
+    .max-w-6xl { max-width:72rem; margin-left:auto; margin-right:auto; padding-left:1.5rem; padding-right:1.5rem; }
+
+    header {
+      position:sticky; top:0; z-index:50;
+      background: rgba(250,248,245,0.7);
+      backdrop-filter: blur(12px);
+      border-bottom:1px solid var(--border);
+    }
+    header .max-w-6xl { display:flex; align-items:center; justify-content:space-between; padding-top:1rem; padding-bottom:1rem; }
+    .logo { display:flex; align-items:center; gap:0.5rem; font-family:'Fraunces',serif; font-size:1.25rem; font-weight:600; text-decoration:none; color:var(--foreground); }
+    .logo-circle { display:inline-flex; align-items:center; justify-content:center; width:2.25rem; height:2.25rem; border-radius:9999px; background:var(--primary); color:var(--primary-foreground); font-weight:700; }
+    .logo span { color:var(--primary); }
+    nav { display:flex; gap:1.5rem; font-size:0.875rem; }
+    nav a { text-decoration:none; color:var(--muted-foreground); transition:color 0.2s; }
+    nav a:hover { color:var(--foreground); }
+
+    section { padding-top:5rem; padding-bottom:5rem; }
+
+    .eyebrow { font-size:0.75rem; text-transform:uppercase; letter-spacing:0.2em; color:var(--primary); font-weight:500; }
+    .section-title { font-family:'Fraunces',serif; font-size:2.25rem; line-height:1.1; margin-top:0.75rem; }
+
+    .grid-2 { display:grid; gap:3rem; }
+    .grid-3 { display:grid; gap:1.25rem; }
+    .grid-4 { display:grid; gap:1.25rem; }
+    @media (min-width:768px) {
+      .grid-2 { grid-template-columns:repeat(2,1fr); }
+      .grid-3 { grid-template-columns:repeat(3,1fr); }
+      .grid-4 { grid-template-columns:repeat(4,1fr); }
+    }
+
+    .badge { display:inline-block; padding:0.25rem 0.75rem; border-radius:9999px; background:var(--secondary); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--muted-foreground); }
+
+    .hero h1 { font-family:'Fraunces',serif; font-size:3rem; line-height:0.95; margin-top:1.25rem; }
+    .hero h1 span { color:var(--primary); }
+    .hero p { font-size:1.125rem; color:var(--muted-foreground); max-width:32rem; margin-top:1.5rem; }
+    .hero-buttons { display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:2rem; }
+    .btn-primary { padding:0.75rem 1.25rem; border-radius:9999px; background:var(--primary); color:var(--primary-foreground); text-decoration:none; font-weight:500; transition:opacity 0.2s; }
+    .btn-primary:hover { opacity:0.9; }
+    .btn-secondary { padding:0.75rem 1.25rem; border-radius:9999px; border:1px solid var(--border); color:var(--foreground); text-decoration:none; transition:background 0.2s; }
+    .btn-secondary:hover { background:var(--secondary); }
+
+    .hero-img-wrap { position:relative; }
+    .hero-img-wrap .blur-bg { position:absolute; inset:-1.5rem; border-radius:1.5rem; background: rgba(135,168,120,0.3); filter:blur(24px); }
+    .hero-img-wrap img { position:relative; width:100%; border-radius:1.5rem; box-shadow:0 20px 25px -5px rgba(0,0,0,0.1); border:1px solid var(--border); display:block; }
+
+    .identity-card { padding:1.5rem; border-radius:1.5rem; background:var(--card); border:1px solid var(--border); transition:box-shadow 0.3s; }
+    .identity-card:hover { box-shadow:0 10px 30px -10px rgba(0,0,0,0.1); }
+    .identity-card .emoji { font-size:2rem; }
+    .identity-card h3 { font-family:'Fraunces',serif; font-size:1.25rem; margin-top:0.75rem; }
+    .identity-card p { font-size:0.875rem; color:var(--muted-foreground); margin-top:0.5rem; }
+
+    .member-card { border-radius:1.5rem; background:var(--card); border:1px solid var(--border); overflow:hidden; display:flex; flex-direction:column; transition:all 0.3s; }
+    .member-card:hover { box-shadow:0 20px 25px -5px rgba(0,0,0,0.1); transform:translateY(-4px); }
+    .member-card .photo-area { padding:1.5rem; display:flex; justify-content:center; }
+    .member-card .photo-area img { width:11rem; height:11rem; border-radius:9999px; object-fit:cover; border:4px solid var(--background); box-shadow:0 4px 6px rgba(0,0,0,0.1); }
+    .member-card .content { padding:1.5rem; flex:1; display:flex; flex-direction:column; gap:1rem; }
+    .member-card h3 { font-family:'Fraunces',serif; font-size:1.5rem; }
+    .member-card .role { font-size:0.875rem; color:var(--primary); font-weight:500; }
+    .member-card .college { font-size:0.75rem; color:var(--muted-foreground); margin-top:0.25rem; }
+    .member-card .label { font-size:0.75rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted-foreground); }
+    .member-card .value { font-size:0.875rem; margin-top:0.25rem; }
+    .member-card .skills { display:flex; flex-wrap:wrap; gap:0.375rem; }
+    .member-card .skills span { font-size:0.75rem; padding:0.25rem 0.625rem; border-radius:9999px; background:var(--secondary); }
+    .member-card .extras { list-style:none; margin-top:auto; padding-top:0.75rem; border-top:1px solid var(--border); }
+    .member-card .extras li { font-size:0.75rem; color:var(--muted-foreground); display:flex; gap:0.5rem; margin-bottom:0.375rem; }
+    .member-card .extras li::before { content:"\25B8"; color:var(--primary); }
+
+    .skills-wrap { border-radius:1.5rem; background:var(--card); border:1px solid var(--border); padding:2rem; }
+    .skill-row { margin-bottom:1.25rem; }
+    .skill-row:last-child { margin-bottom:0; }
+    .skill-row .skill-header { display:flex; justify-content:space-between; font-size:0.875rem; margin-bottom:0.5rem; }
+    .skill-row .bar { height:0.75rem; border-radius:9999px; background:var(--secondary); overflow:hidden; }
+    .skill-row .bar-fill { height:100%; border-radius:9999px; background: linear-gradient(90deg, var(--primary), var(--accent)); transition:width 1s ease; }
+
+    .pillar { padding:1.5rem; border-radius:1.5rem; background:var(--card); border:1px solid var(--border); height:100%; }
+    .pillar .emoji { font-size:2rem; }
+    .pillar h3 { font-family:'Fraunces',serif; font-size:1.25rem; margin-top:0.75rem; }
+    .pillar ul { list-style:none; margin-top:1rem; }
+    .pillar ul li { font-size:0.875rem; display:flex; gap:0.5rem; margin-bottom:0.5rem; }
+    .pillar ul li::before { content:"\25CF"; color:var(--primary); font-size:0.6rem; margin-top:0.3rem; }
+
+    .work-card { padding:1.5rem; border-radius:1.5rem; background:var(--card); border:1px solid var(--border); transition:transform 0.3s; }
+    .work-card:hover { transform:translateY(-4px); }
+    .work-card .emoji { font-size:1.5rem; }
+    .work-card h3 { font-family:'Fraunces',serif; font-size:1.125rem; margin-top:0.75rem; }
+    .work-card p { font-size:0.875rem; color:var(--muted-foreground); margin-top:0.5rem; }
+
+    .os-card { padding:1.5rem; border-radius:1.5rem; background:var(--card); border:1px solid var(--border); }
+    .os-card h3 { font-family:'Fraunces',serif; font-size:1.125rem; }
+    .os-card ul { list-style:none; margin-top:1rem; }
+    .os-card ul li { font-size:0.875rem; display:flex; gap:0.5rem; margin-bottom:0.5rem; }
+    .os-card ul li::before { content:"\25C6"; color:var(--accent); }
+
+    .tags { display:flex; flex-wrap:wrap; gap:0.75rem; }
+    .tags span { padding:0.5rem 1rem; border-radius:9999px; background:var(--card); border:1px solid var(--border); font-size:0.875rem; transition:background 0.2s; }
+    .tags span:hover { background:var(--secondary); }
+
+    footer { border-top:1px solid var(--border); background:var(--card); margin-top:2.5rem; }
+    footer .grid-2 { align-items:center; }
+    footer h2 { font-family:'Fraunces',serif; font-size:2.25rem; }
+    footer p { color:var(--muted-foreground); margin-top:0.75rem; }
+    footer .meta { text-align:right; font-size:0.875rem; }
+    footer .meta a { color:var(--primary); text-decoration:none; }
+    footer .meta a:hover { text-decoration:underline; }
+    footer .copyright { font-size:0.75rem; color:var(--muted-foreground); margin-top:0.75rem; }
+
+    @media (max-width:767px) {
+      nav { display:none; }
+      .hero h1 { font-size:2.5rem; }
+      .section-title { font-size:2rem; }
+      footer .meta { text-align:left; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="max-w-6xl">
+      <a href="#home" class="logo">
+        <span class="logo-circle">H</span>
+        <span>The <span>HAD</span></span>
+      </a>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#team">Team</a>
+        <a href="#skills">Skills</a>
+        <a href="#learning">Learning Goals</a>
+        <a href="#fun">Fun</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="max-w-6xl grid-2" style="align-items:center;">
+      <div>
+        <span class="badge">Swecha · PS-1 Internship</span>
+        <h1>We are <span>The HAD</span>.</h1>
+        <p>Three engineers from BITS Pilani Hyderabad — building at the intersection of <em>AI</em>, <em>electric mobility</em> and <em>silicon</em>, with a soundtrack of classical music.</p>
+        <div class="hero-buttons">
+          <a href="#team" class="btn-primary">Meet the team</a>
+          <a href="#learning" class="btn-secondary">What we want to learn</a>
+        </div>
+      </div>
+      <div class="hero-img-wrap">
+        <div class="blur-bg"></div>
+        <img src="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/115403a4-d109-4b75-84a6-992511ec2856/id-preview-8af8a919--20da5cc4-4a3a-4806-867b-59358c431ae9.lovable.app-1779790717920.png" alt="Illustration of The HAD team coding together" />
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-6xl" style="padding-top:0;padding-bottom:5rem;">
+    <div class="grid-3">
+      <div class="identity-card">
+        <div class="emoji">✨</div>
+        <h3>The name</h3>
+        <p>H + A + D — the initials of Harshita, Ayushi &amp; Dhanvi. Short, sharp, and impossible to forget.</p>
+      </div>
+      <div class="identity-card">
+        <div class="emoji">🛠️</div>
+        <h3>What we do</h3>
+        <p>We turn curiosity into prototypes — from agentic AI to wireless EV charging coils.</p>
+      </div>
+      <div class="identity-card">
+        <div class="emoji">🎶</div>
+        <h3>Fun fact</h3>
+        <p>Between us we play the Veena, sing Carnatic, and dance Bharatanatyam, Kuchipudi &amp; Odissi. Engineers by day, artists by night.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="team" class="max-w-6xl">
+    <div class="eyebrow">02 — Meet the team</div>
+    <h2 class="section-title">Three people, one HAD.</h2>
+    <div class="grid-3" style="margin-top:3rem;">
+
+      <article class="member-card">
+        <div class="photo-area" style="background:#f0ebe3;">
+          <img src="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/115403a4-d109-4b75-84a6-992511ec2856/avatar-harshita.jpg" alt="Portrait of Harshita Ratna Kurella" />
+        </div>
+        <div class="content">
+          <div>
+            <h3>Harshita Ratna Kurella</h3>
+            <p class="role">Aspiring VLSI Design Engineer</p>
+            <p class="college">BITS Pilani Hyderabad · EEE (Sophomore)</p>
+          </div>
+          <div>
+            <p class="label">Area of interest</p>
+            <p class="value">VLSI &amp; Semiconductor Technology</p>
+          </div>
+          <div>
+            <p class="label">Wants to learn</p>
+            <p class="value">Python Programming</p>
+          </div>
+          <div>
+            <p class="label">Skills</p>
+            <div class="skills">
+              <span>C Programming</span><span>AutoCAD</span><span>Assembly</span><span>Tech Writing</span>
+            </div>
+          </div>
+          <div>
+            <p class="label">Beyond the screen</p>
+            <p class="value">Carnatic vocals · Veena (10+ yrs) · Cooking · Painting · Photography · Aviation</p>
+          </div>
+          <ul class="extras">
+            <li>POR — SPIC MACAY BPHC (Outreach &amp; Sponsorship)</li>
+            <li>Member — Swaranjali, Classical Arts Club (Veena)</li>
+            <li>Certified — IBM Quantum @ ATMOS, IEEE</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="member-card">
+        <div class="photo-area" style="background:#f5f7f4;">
+          <img src="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/115403a4-d109-4b75-84a6-992511ec2856/avatar-ayushi.jpg" alt="Portrait of Chitta Ayushi" />
+        </div>
+        <div class="content">
+          <div>
+            <h3>Chitta Ayushi</h3>
+            <p class="role">EV + Embedded Systems Enthusiast</p>
+            <p class="college">BITS Pilani Hyderabad · EEE</p>
+          </div>
+          <div>
+            <p class="label">Area of interest</p>
+            <p class="value">Electric Vehicles, Embedded Systems, Automotive Tech</p>
+          </div>
+          <div>
+            <p class="label">Wants to learn</p>
+            <p class="value">Embedded Systems (STM32, PWM, UART) + Advanced React</p>
+          </div>
+          <div>
+            <p class="label">Skills</p>
+            <div class="skills">
+              <span>MATLAB</span><span>Simulink</span><span>Python</span><span>SQL</span><span>AutoCAD</span><span>Web Dev</span>
+            </div>
+          </div>
+          <div>
+            <p class="label">Beyond the screen</p>
+            <p class="value">Reading research papers · EV charging tech · Coil geometries</p>
+          </div>
+          <ul class="extras">
+            <li>Software Engineering Intern — Swecha</li>
+            <li>Exploring Dynamic Wireless Charging Systems (DWCS)</li>
+            <li>Certs: MATLAB Onramp · Python · SQL</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="member-card">
+        <div class="photo-area" style="background:#faf3ef;">
+          <img src="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/115403a4-d109-4b75-84a6-992511ec2856/avatar-dhanvi.jpg" alt="Portrait of Dhanvi Meda" />
+        </div>
+        <div class="content">
+          <div>
+            <h3>Dhanvi Meda</h3>
+            <p class="role">Aspiring AI Engineer</p>
+            <p class="college">BITS Pilani Hyderabad · M.Sc Economics + B.E. E&amp;I</p>
+          </div>
+          <div>
+            <p class="label">Area of interest</p>
+            <p class="value">Artificial Intelligence, Agentic AI, LLMs, RAG</p>
+          </div>
+          <div>
+            <p class="label">Wants to learn</p>
+            <p class="value">Java, ML, DBMS, OS, OOP, LLMs</p>
+          </div>
+          <div>
+            <p class="label">Skills</p>
+            <div class="skills">
+              <span>Python</span><span>C</span><span>R</span><span>DSA</span><span>Prompt Engineering</span><span>RAG</span>
+            </div>
+          </div>
+          <div>
+            <p class="label">Beyond the screen</p>
+            <p class="value">Chess · Bharatanatyam · Kuchipudi · Odissi · Badminton · Singing · Arts &amp; Crafts · Content Writing</p>
+          </div>
+          <ul class="extras">
+            <li>Round 2 — Smart India Hackathon 2025</li>
+            <li>Bloomberg Market Concepts (BMC) &amp; BFF certified</li>
+            <li>Conducted an Agentic AI Workshop</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills" class="max-w-6xl">
+    <div class="eyebrow">05 — Our skills map</div>
+    <h2 class="section-title">What lives inside the HAD.</h2>
+    <div class="skills-wrap" style="margin-top:2.5rem;">
+      <div class="skill-row">
+        <div class="skill-header"><span class="font-display">Artificial Intelligence</span><span style="color:var(--muted-foreground);">Dhanvi · 1/3</span></div>
+        <div class="bar"><div class="bar-fill" style="width:33%"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-header"><span class="font-display">Embedded Systems &amp; EVs</span><span style="color:var(--muted-foreground);">Ayushi · 1/3</span></div>
+        <div class="bar"><div class="bar-fill" style="width:33%"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-header"><span class="font-display">VLSI / Hardware</span><span style="color:var(--muted-foreground);">Harshita · 1/3</span></div>
+        <div class="bar"><div class="bar-fill" style="width:33%"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-header"><span class="font-display">Python</span><span style="color:var(--muted-foreground);">Dhanvi, Ayushi, Harshita · 3/3</span></div>
+        <div class="bar"><div class="bar-fill" style="width:100%"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-header"><span class="font-display">Frontend / Web</span><span style="color:var(--muted-foreground);">Ayushi · 1/3</span></div>
+        <div class="bar"><div class="bar-fill" style="width:33%"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-header"><span class="font-display">MATLAB / Simulink</span><span style="color:var(--muted-foreground);">Ayushi · 1/3</span></div>
+        <div class="bar"><div class="bar-fill" style="width:33%"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-header"><span class="font-display">Classical Music &amp; Arts</span><span style="color:var(--muted-foreground);">Harshita, Dhanvi · 2/3</span></div>
+        <div class="bar"><div class="bar-fill" style="width:66%"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-header"><span class="font-display">Tech Writing &amp; Communication</span><span style="color:var(--muted-foreground);">Harshita, Dhanvi · 2/3</span></div>
+        <div class="bar"><div class="bar-fill" style="width:66%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="learning" class="max-w-6xl">
+    <div class="eyebrow">03 — What we want to learn</div>
+    <h2 class="section-title">The next two months, mapped.</h2>
+    <div class="grid-3" style="margin-top:2.5rem;">
+      <div class="pillar">
+        <div class="emoji">🧪</div>
+        <h3>Technologies to explore</h3>
+        <ul>
+          <li>LLMs, RAG &amp; agentic workflows</li>
+          <li>Embedded systems (STM32, CAN, PWM)</li>
+          <li>Modern React, CI/CD pipelines</li>
+          <li>Machine Learning fundamentals</li>
+          <li>PCB design with KiCad</li>
+        </ul>
+      </div>
+      <div class="pillar">
+        <div class="emoji">🔥</div>
+        <h3>Problems that excite us</h3>
+        <ul>
+          <li>Making AI assistants that actually help students</li>
+          <li>Wireless charging for electric vehicles</li>
+          <li>Low-cost embedded systems for Indian roads</li>
+          <li>Quantifying liquidity risk in financial markets</li>
+        </ul>
+      </div>
+      <div class="pillar">
+        <div class="emoji">🌱</div>
+        <h3>What we hope to gain</h3>
+        <ul>
+          <li>Confidence shipping real software</li>
+          <li>A working understanding of each other's domains</li>
+          <li>Open-source contributions on our GitHub</li>
+          <li>Documentation habits we don't currently have</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-6xl" style="padding-top:0;">
+    <div class="eyebrow">04 — How we work</div>
+    <h2 class="section-title">Small team, tight loops.</h2>
+    <div class="grid-4" style="margin-top:2.5rem;">
+      <div class="work-card">
+        <div class="emoji">☀️</div>
+        <h3>Daily check-ins</h3>
+        <p>A 10-minute morning sync — what we did, what's next, where we're stuck.</p>
+      </div>
+      <div class="work-card">
+        <div class="emoji">🎬</div>
+        <h3>Weekly demos</h3>
+        <p>Friday show-and-tell. If it runs, it ships to the demo.</p>
+      </div>
+      <div class="work-card">
+        <div class="emoji">👯</div>
+        <h3>Pair programming</h3>
+        <p>One drives, one navigates. Swap whenever attention drops.</p>
+      </div>
+      <div class="work-card">
+        <div class="emoji">🔍</div>
+        <h3>Code reviews</h3>
+        <p>Every PR gets at least one set of fresh eyes before merge.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-6xl" style="padding-top:0;">
+    <div class="eyebrow">06 — Open source</div>
+    <h2 class="section-title">The communities we love.</h2>
+    <div class="grid-3" style="margin-top:2.5rem;">
+      <div class="os-card">
+        <h3>Projects we admire</h3>
+        <ul>
+          <li>Swecha's language tech stack</li>
+          <li>Hugging Face Transformers</li>
+          <li>KiCad EDA</li>
+          <li>LangChain</li>
+        </ul>
+      </div>
+      <div class="os-card">
+        <h3>Communities</h3>
+        <ul>
+          <li>Swecha · Free Software Movement</li>
+          <li>FOSS United</li>
+          <li>IEEE BITS Hyderabad</li>
+          <li>PyLadies India</li>
+        </ul>
+      </div>
+      <div class="os-card">
+        <h3>Problems we want to solve</h3>
+        <ul>
+          <li>Indic-language AI tooling</li>
+          <li>Affordable EV infrastructure</li>
+          <li>Student mental-health resources</li>
+          <li>Accessible classical-arts archives</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="fun" class="max-w-6xl" style="padding-top:0;">
+    <div class="eyebrow">🎉 Fun</div>
+    <h2 class="section-title">Off-screen, we are…</h2>
+    <div class="tags" style="margin-top:2.5rem;">
+      <span>🎻 Veena</span>
+      <span>🎤 Carnatic vocals</span>
+      <span>💃 Bharatanatyam</span>
+      <span>♟️ Chess</span>
+      <span>🏸 Badminton</span>
+      <span>🎨 Painting</span>
+      <span>📷 Photography</span>
+      <span>✈️ Aviation</span>
+      <span>🎵 Music production</span>
+      <span>👩‍🍳 Cooking</span>
+      <span>✍️ Content writing</span>
+      <span>🪔 Kuchipudi</span>
+      <span>🕉️ Odissi</span>
+      <span>🧶 Arts &amp; crafts</span>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="max-w-6xl grid-2">
+      <div>
+        <h2>Say hi to The HAD.</h2>
+        <p>We're building publicly through PS-1 at Swecha. Reach out if you want to collaborate, swap notes, or just trade music recommendations.</p>
+      </div>
+      <div class="meta">
+        <p><span style="color:var(--muted-foreground);">Where:</span> BITS Pilani Hyderabad Campus</p>
+        <p><span style="color:var(--muted-foreground);">With:</span> <a href="https://swecha.org">Swecha · PS-1</a></p>
+        <p class="copyright">© 2026 The HAD — Harshita · Ayushi · Dhanvi</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
